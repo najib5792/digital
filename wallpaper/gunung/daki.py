@@ -109,6 +109,7 @@ c.set_source_rgba(1,.85,.8,.8); c.stroke()
 mist(2130,150,.16)
 # trail (smooth switchbacks)
 way=[(175,2225),(560,2190),(905,2110),(600,2030),(285,1940),(560,1870),(840,1770),(620,1700),(420,1615),(590,1550),(760,1490),(640,1450),(515,1395),(600,1340),(680,1285),(630,1250),(580,1205),(620,1140),(638,1062)]
+way=[(x,1040+(y-1040)*.852) if y>1062 else (x,y) for x,y in way]
 def cr(p,k=30):
     p=[p[0]]+p+[p[-1]]; o=[]
     for i in range(1,len(p)-2):
@@ -176,11 +177,12 @@ for row,(base,hh,col) in enumerate([(2390,120,mix(zen,mid,.25)),(2500,190,dark)]
         pine(x,base+random.uniform(-10,25)-edge_**2*90,hh*random.uniform(.5,1)*(.45+edge_*.8),(*col,1)); x+=random.uniform(28,52)
     c.rectangle(0,base,W,H-base); c.set_source_rgb(*col); c.fill()
 c.set_source(grad(0,2230,0,2450,[(0,(*dark,0)),(1,(*dark,.92))])); c.rectangle(0,2230,W,H-2230); c.fill()
-text(W/2,2352,f"HARI {n}",68,(1,1,1),"m",5)
-bw=420; bx=(W-bw)/2
-line([(bx,2388),(bx+bw,2388)],9,(1,1,1,.18)); line([(bx,2388),(bx+bw*n/N,2388)],9,(*rgb("#ff8a4d"),1))
+radial(W/2,2195,300,dark,.85)
+text(W/2,2175,f"HARI {n}",64,(1,1,1),"m",5)
+bw=400; bx=(W-bw)/2
+line([(bx,2209),(bx+bw,2209)],9,(1,1,1,.18)); line([(bx,2209),(bx+bw*n/N,2209)],9,(*rgb("#ff8a4d"),1))
 left_=N-n
-text(W/2,2440,f"{left_} hari lagi ke puncak" if left_ else "Sampai puncak!",30,(*rgb("#ffc2a0"),1),"m",1)
+text(W/2,2260,f"{left_} hari lagi ke puncak" if left_ else "Sampai puncak!",30,(*rgb("#ffc2a0"),1),"m",1)
 # grain
 img=arr()[...,:3].astype(np.int16)
 img+=np.random.default_rng(1).integers(-2,3,(H,W,1),np.int16)
